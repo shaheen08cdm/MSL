@@ -1,0 +1,45 @@
+{% extends 'msl/base.html' %}
+
+{% block title %}Teams — MSL{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h4 class="fw-bold">Teams ⚽</h4>
+        <p class="text-muted">All teams in MEA Super League</p>
+    </div>
+</div>
+
+<div class="row g-3">
+    {% for team in teams %}
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold">
+                {{ team.name }}
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Total Budget</span>
+                    <span class="fw-bold">₹{{ team.budget }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Spent</span>
+                    <span class="fw-bold text-danger">₹{{ team.spent }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted">Remaining</span>
+                    <span class="fw-bold text-success">₹{{ team.remaining_budget }}</span>
+                </div>
+                <!-- Budget Progress Bar -->
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar bg-dark" 
+                         style="width: {% widthratio team.spent team.budget 100 %}%">
+                    </div>
+                </div>
+                <small class="text-muted">Budget used</small>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

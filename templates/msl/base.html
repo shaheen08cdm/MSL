@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MSL — MEA Super League{% endblock %}</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand navbar-dark bg-dark px-4">
+    <span class="navbar-brand fw-bold">⚽ MEA Super League</span>
+    {% if user.is_authenticated %}
+    <div class="navbar-nav me-auto ms-3">
+        <a href="/dashboard/" class="nav-link">Dashboard</a>
+        <a href="/teams/" class="nav-link">Teams</a>
+        <a href="/players/" class="nav-link">Players</a>
+        <a href="/auction/" class="nav-link">Auction</a>
+    </div>
+    <a href="/logout/" class="btn btn-outline-light btn-sm">Logout</a>
+    {% endif %}
+</nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

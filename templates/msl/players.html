@@ -1,0 +1,59 @@
+{% extends 'msl/base.html' %}
+
+{% block title %}Players — MSL{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h4 class="fw-bold">Players ⚽</h4>
+        <p class="text-muted">All registered players in MEA Super League</p>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white fw-bold">
+        Players List
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Position</th>
+                    <th>Department</th>
+                    <th>Base Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for player in players %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ player.name }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if player.position == 'GK' %}bg-success
+                            {% elif player.position == 'DF' %}bg-primary
+                            {% elif player.position == 'MF' %}bg-warning text-dark
+                            {% else %}bg-danger
+                            {% endif %}">
+                            {{ player.position }}
+                        </span>
+                    </td>
+                    <td>{{ player.department }}</td>
+                    <td>₹{{ player.base_price }}</td>
+                    <td>
+                        {% if player.is_sold %}
+                            <span class="badge bg-success">Sold</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Available</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'msl/base.html' %}
+
+{% block title %}Login — MSL{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <h2>⚽</h2>
+                    <h4 class="fw-bold">MEA Super League</h4>
+                    <p class="text-muted">Sign in to continue</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    {% if error %}
+                    <div class="alert alert-danger py-2">{{ error }}</div>
+                    {% endif %}
+                    <button type="submit" class="btn btn-dark w-100">Sign in</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

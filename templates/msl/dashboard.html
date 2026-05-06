@@ -1,0 +1,85 @@
+{% extends 'msl/base.html' %}
+
+{% block title %}Dashboard — MSL{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h4 class="fw-bold">Welcome, {{ user.username }}! ⚽</h4>
+        <p class="text-muted">MEA Super League — Admin Dashboard</p>
+    </div>
+</div>
+
+<!-- Metrics -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h3 class="fw-bold">{{ total_players }}</h3>
+                <p class="text-muted mb-0">Total Players</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h3 class="fw-bold">{{ total_teams }}</h3>
+                <p class="text-muted mb-0">Total Teams</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h3 class="fw-bold">{{ sold_players }}</h3>
+                <p class="text-muted mb-0">Players Sold</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h3 class="fw-bold">{{ remaining_players }}</h3>
+                <p class="text-muted mb-0">Remaining</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Players Table -->
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white fw-bold">
+        Players List
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Position</th>
+                    <th>Department</th>
+                    <th>Base Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for player in players %}
+                <tr>
+                    <td>{{ player.name }}</td>
+                    <td>{{ player.position }}</td>
+                    <td>{{ player.department }}</td>
+                    <td>₹{{ player.base_price }}</td>
+                    <td>
+                        {% if player.is_sold %}
+                            <span class="badge bg-success">Sold</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Available</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
