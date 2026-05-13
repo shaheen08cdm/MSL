@@ -38,25 +38,54 @@
             </div>
         </div>
 
-        <!-- Bid Buttons -->
-        <div class="card shadow-sm mt-3">
-            <div class="card-body">
-                <p class="fw-bold mb-2">Place a Bid</p>
-                <form method="POST">
-                    {% csrf_token %}
-                    <div class="d-flex gap-2 mb-2">
-                        <button name="increment" value="100" class="btn btn-outline-dark flex-fill">+₹100</button>
-                        <button name="increment" value="200" class="btn btn-outline-dark flex-fill">+₹200</button>
-                        <button name="increment" value="500" class="btn btn-outline-dark flex-fill">+₹500</button>
-                    </div>
-                    <input type="hidden" name="player_id" value="{{ current_player.id }}">
-                    <button type="submit" class="btn btn-dark w-100">
-                        Confirm Bid — ₹{{ next_bid }}
-                    </button>
-                </form>
+<!-- Bid Buttons -->
+<div class="card shadow-sm mt-3">
+    <div class="card-body">
+        <p class="fw-bold mb-2">Place a Bid</p>
+        <form method="POST">
+            {% csrf_token %}
+            <!-- Team Selection -->
+            <div class="mb-3">
+                <label class="form-label">Select Your Team</label>
+                <select name="team_id" class="form-select" required>
+                    <option value="">-- Select Team --</option>
+                    {% for team in teams %}
+                    <option value="{{ team.id }}">{{ team.name }} (₹{{ team.remaining_budget }} left)</option>
+                    {% endfor %}
+                </select>
             </div>
-        </div>
+
+            <!-- Increment Selection -->
+            <div class="mb-3">
+                <label class="form-label">Bid Increment</label>
+                <div class="d-flex gap-2">
+                    <input type="radio" class="btn-check" name="increment" id="inc100" value="100" checked>
+                    <label class="btn btn-outline-dark flex-fill" for="inc100">+₹100</label>
+
+                    <input type="radio" class="btn-check" name="increment" id="inc200" value="200">
+                    <label class="btn btn-outline-dark flex-fill" for="inc200">+₹200</label>
+
+                    <input type="radio" class="btn-check" name="increment" id="inc500" value="500">
+                    <label class="btn btn-outline-dark flex-fill" for="inc500">+₹500</label>
+                </div>
+            </div>
+
+            <input type="hidden" name="player_id" value="{{ current_player.id }}">
+            <button type="submit" name="action" value="bid" class="btn btn-dark w-100">
+                Confirm Bid
+            </button>
+        </form>
+
+        <!-- Sold Button -->
+        <form method="POST" class="mt-2">
+            {% csrf_token %}
+            <input type="hidden" name="player_id" value="{{ current_player.id }}">
+            <button type="submit" name="action" value="sold" class="btn btn-success w-100">
+                ✅ Sold to Highest Bidder
+            </button>
+        </form>
     </div>
+</div>
 
     <!-- Bid History -->
     <div class="col-md-6">
