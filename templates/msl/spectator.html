@@ -1,0 +1,104 @@
+{% extends 'msl/base.html' %}
+
+{% block title %}Live — MSL{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h4 class="fw-bold">
+            Live Auction 
+            <span class="badge bg-danger ms-2" style="font-size: 12px;">● LIVE</span>
+        </h4>
+        <p class="text-muted">MEA Super League — Spectator View</p>
+    </div>
+</div>
+
+{% if current_player %}
+<!-- Current Player -->
+<div class="card shadow-sm bg-dark text-white mb-4">
+    <div class="card-body text-center p-4">
+        <p class="text-muted mb-1">Currently on auction</p>
+        <h3 class="fw-bold">{{ current_player.name }}</h3>
+        <p class="text-muted">{{ current_player.get_position_display }} · {{ current_player.department }}</p>
+        <h1 class="text-info fw-bold">₹{{ current_bid }}</h1>
+        {% if highest_bidder %}
+        <p class="text-muted">Leading: <span class="text-white fw-bold">{{ highest_bidder }}</span></p>
+        {% endif %}
+        <p class="text-muted">Base Price: ₹{{ current_player.base_price }}</p>
+    </div>
+</div>
+
+{% else %}
+<div class="text-center py-5">
+    <h5 class="text-muted">No active auction at the moment.</h5>
+    <p class="text-muted">Admin will start the auction soon.</p>
+</div>
+{% endif %}
+
+<!-- Team Budgets -->
+<h5 class="fw-bold mb-3">Team Budgets</h5>
+<div class="row g-3 mb-4">
+    {% for team in teams %}
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="fw-bold">{{ team.name }}</h6>
+                <div class="d-flex justify-content-between mb-1">
+                    <small class="text-muted">Remaining</small>
+                    <small class="fw-bold text-success">₹{{ team.remaining_budget }}</small>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <small class="text-muted">Spent</small>
+                    <small class="fw-bold text-danger">₹{{ team.spent }}</small>
+                </div>
+                <div class="progress" style="height: 6px;">
+                    <div class="progress-bar bg-dark"
+                         style="width: {% widthratio team.spent team.budget 100 %}%">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Recent Sales -->
+<h5 class="fw-bold mb-3">Recent Sales</h5>
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Player</th>
+                    <th>Position</th>
+                    <th>Sold To</th>
+                    <th>Final Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in recent_sales %}
+                <tr>
+                    <td>{{ result.player.name }}</td>
+                    <td>
+                        <span class="badge
+                            {% if result.player.position == 'GK' %}bg-success
+                            {% elif result.player.position == 'DF' %}bg-primary
+                            {% elif result.player.position == 'MF' %}bg-warning text-dark
+                            {% else %}bg-danger
+                            {% endif %}">
+                            {{ result.player.position }}
+                        </span>
+                    </td>
+                    <td>{{ result.winning_team }}</td>
+                    <td>₹{{ result.final_price }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">No sales yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

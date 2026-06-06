@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout
 from players.models import Player
 from teams.models import Team
+from auction.models import AuctionResult
 
 
 def login_view(request):
@@ -51,4 +52,31 @@ def players_view(request):
     players = Player.objects.all()
     return render(request, 'msl/players.html', {
         'players': players,
+    })
+
+
+def spectator_view(request):
+    current_player = Player.objects.filter(is_sold=False).first()
+    teams = Team.objects.all()
+    recent_sales = AuctionResult.objects.order_by('-sold_at')[:10]
+
+    current_bid = 0
+    highest_bidder = None
+
+    if current_player:
+        from auction.models import Bid
+        bid_history = Bid.objects.filter(player=current_player).order_by('-timestamp')
+        if bid_history.exists():
+            highest_bid = bid_history.first()
+            current_bid = highest_bid.amount
+            highest_bidder = highest_bid.team
+        else:
+            current_bid = current_player.base_price
+
+    return render(request, 'msl/spectator.html', {
+        'current_player': current_player,
+        'current_bid': current_bid,
+        'highest_bidder': highest_bidder,
+        'teams': teams,
+        'recent_sales': recent_sales,
     })

@@ -14,11 +14,12 @@
     <span class="navbar-brand fw-bold">⚽ MEA Super League</span>
     {% if user.is_authenticated %}
     <div class="navbar-nav me-auto ms-3">
-        <a href="/dashboard/" class="nav-link">Dashboard</a>
-        <a href="/teams/" class="nav-link">Teams</a>
-        <a href="/players/" class="nav-link">Players</a>
-        <a href="/auction/" class="nav-link">Auction</a>
-    </div>
+    <a href="/dashboard/" class="nav-link">Dashboard</a>
+    <a href="/teams/" class="nav-link">Teams</a>
+    <a href="/players/" class="nav-link">Players</a>
+    <a href="/auction/" class="nav-link">Auction</a>
+    <a href="/spectator/" class="nav-link">Live</a>
+</div>
     <a href="/logout/" class="btn btn-outline-light btn-sm">Logout</a>
     {% endif %}
 </nav>
