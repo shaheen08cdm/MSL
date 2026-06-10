@@ -4,9 +4,13 @@ from django.contrib import messages
 from players.models import Player
 from teams.models import Team
 from .models import Bid, AuctionResult
+from accounts.views import get_user_role
 
 @login_required(login_url='/login/')
 def auction_view(request):
+    role = get_user_role(request.user)
+    if role not in ['Admin', 'Manager']:
+        return redirect('/spectator/')
     # Get first unsold player
     current_player = Player.objects.filter(is_sold=False).first()
 

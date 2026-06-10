@@ -7,6 +7,15 @@ from teams.models import Team
 from auction.models import AuctionResult
 
 
+def get_user_role(user):
+    if user.groups.filter(name='Admin').exists():
+        return 'Admin'
+    elif user.groups.filter(name='Manager').exists():
+        return 'Manager'
+    elif user.groups.filter(name='Viewer').exists():
+        return 'Viewer'
+    return None
+
 def login_view(request):
     if request.method == 'POST':
         username = request.POST['username']
@@ -21,6 +30,10 @@ def login_view(request):
 
 @login_required(login_url='/login/')
 def dashboard_view(request):
+    role = get_user_role(request.user)
+    if role != 'Admin' and not request.user.is_superuser:
+         return redirect('/spectator/')
+    
     players = Player.objects.all()
     teams = Team.objects.all()
     total_players = players.count()
